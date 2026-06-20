@@ -1,0 +1,46 @@
+Ambos já estão com os casos prontos para testar. Inseri as clausulas no 3-SAT e peguei a saída e trasformei no padrao do MCPP.
+Podem simplesmente jogar na IA também e ela explicar melhor...
+O guia:
+=======================================================
+📋 PASSO A PASSO: REDUTOR 3-SAT -> MCPP GULOSO
+=======================================================
+
+PASSO 1: INICIALIZAR O GRAFO
+-------------------------------------------------------
+Olhe o "Total de Vértices" no topo da saída (ex: 8).
+Inicie no Java com esse número:
+mcpp = new MixedChinesePostmanGreedy(8);
+
+
+PASSO 2: COPIAR AS VARIÁVEIS
+-------------------------------------------------------
+Copie as linhas de "VarX_True" e "VarX_False".
+Elas terminam com "false" no final.
+
+
+PASSO 3: MUDAR AS PENALIDADES (O PULO DO GATO)
+-------------------------------------------------------
+Copie as linhas das cláusulas e conexões.
+MUDE o peso das penalidades de 1000 para 10.
+
+Exemplo na saída:
+... 5, 4, 1000, true); // Clausula_1_Penalidade
+
+Como deixar no Java:
+... 5, 4, 10, true); // Alterado para 10
+
+
+PASSO 4: ADICIONAR AS PONTES (FIM DO TXT)
+-------------------------------------------------------
+Para o grafo não ficar isolado em ilhas, digite
+estas duas linhas manualmente no final do bloco:
+
+mcpp.addEdge(13, 1, 2, 0, true); // Fim V1 -> Ini V2
+mcpp.addEdge(14, 3, 0, 0, true); // Fim V2 -> Ini V1
+
+
+-------------------------------------------------------
+📌 LEMBRETE DOS PARÂMETROS:
+addEdge(ID, Origem, Destino, Peso, Direcionado?)
+false = Bidirecional | true = Direcionado
+=======================================================
